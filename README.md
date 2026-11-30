@@ -8,6 +8,8 @@ P. A. Nesvinga<sup>1,2</sup>, B. C. Jones<sup>3</sup> and G. G. Nyambuya<sup>1,2
 
 Data and code for the third and final paper of the series. Preprint: [doi:10.5281/zenodo.24695460](https://doi.org/10.5281/zenodo.24695460)
 (Zenodo, 30 November 2026), to be submitted to *Advances in Space Research*.
+Code archived with the release [`v2.0-preflyby`](https://github.com/cerealrose/paper3-astg-flyby-prediction/releases/tag/v2.0-preflyby) (commit `25a1d97`):
+[doi:10.5281/zenodo.24698003](https://doi.org/10.5281/zenodo.24698003) (Zenodo, 30 November 2026).
 
 The paper applies the models of the two companion papers, ahead of the event, to the Earth gravity assist of Europa
 Clipper on 3 December 2026 (perigee 20:14:11.5 UTC at 3234 km, asymptotic declinations +29.39° and +30.53° from the
@@ -22,8 +24,8 @@ perigee to 0.0053 mm/s (1σ).
 Section 6.2 of the paper fixes in advance how the outcome will be read. Its second point is that the predictions are
 recomputed from the reconstructed trajectory **with the code of this repository as archived before the encounter**,
 without refitting the length, the scatter, the Anderson constant, the mixture parameters or the rules. That archived
-version is the release tagged before 3 December 2026, 20:14 UTC and its Zenodo record; the DOI is given in the
-release notes. To recompute the predictions for a reconstructed perigee state, replace the
+version is the release [`v2.0-preflyby`](https://github.com/cerealrose/paper3-astg-flyby-prediction/releases/tag/v2.0-preflyby) (commit `25a1d97`),
+archived on Zenodo on 30 November 2026 as [doi:10.5281/zenodo.24698003](https://doi.org/10.5281/zenodo.24698003). To recompute the predictions for a reconstructed perigee state, replace the
 `clipper_perigee_equator_of_date` row of `data/horizons_states.csv` (and the ICRF row, for the tracking and shadow
 calculations) and run `python predictions.py`.
 
@@ -88,10 +90,10 @@ added for the bus and high-gain antenna and the radiation-pressure coefficient o
 
 ## Companion papers
 
-| Paper | Preprint | Repository |
-|---|---|---|
-| Application of the ASTG-Model to Earth Flyby Encounters: Plausible Origins and Velocity Anomalies | [10.5281/zenodo.24694754](https://doi.org/10.5281/zenodo.24694754) | [paper1-astg-flyby-foundation](https://github.com/cerealrose/paper1-astg-flyby-foundation) |
-| A Drag Model for the Low-Perigee Galileo II Encounter and the Manoeuvre-Affected and Null Earth Gravity Assists | [10.5281/zenodo.24695225](https://doi.org/10.5281/zenodo.24695225) | [paper2-astg-flyby-anomalies](https://github.com/cerealrose/paper2-astg-flyby-anomalies) |
+| Paper | Preprint | Code | Repository |
+|---|---|---|---|
+| Application of the ASTG-Model to Earth Flyby Encounters: Plausible Origins and Velocity Anomalies | [10.5281/zenodo.24694754](https://doi.org/10.5281/zenodo.24694754) | [10.5281/zenodo.24698495](https://doi.org/10.5281/zenodo.24698495) | [paper1-astg-flyby-foundation](https://github.com/cerealrose/paper1-astg-flyby-foundation) |
+| A Drag Model for the Low-Perigee Galileo II Encounter and the Manoeuvre-Affected and Null Earth Gravity Assists | [10.5281/zenodo.24695225](https://doi.org/10.5281/zenodo.24695225) | [10.5281/zenodo.24698542](https://doi.org/10.5281/zenodo.24698542) | [paper2-astg-flyby-anomalies](https://github.com/cerealrose/paper2-astg-flyby-anomalies) |
 
 ## Earlier version
 

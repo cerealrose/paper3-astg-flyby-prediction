@@ -18,6 +18,14 @@ authors:
     affiliation: "Fundamental Theoretical Physics Group and Department of Applied Physics, National University of Science and Technology, Bulawayo, Zimbabwe"
 version: "2.0"
 date-released: "2026-11-30"
+doi: "10.5281/zenodo.24698003"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24698003"
+    description: "Zenodo archive of the release v2.0-preflyby"
+  - type: url
+    value: "https://github.com/cerealrose/paper3-astg-flyby-prediction/releases/tag/v2.0-preflyby"
+    description: "GitHub release v2.0-preflyby"
 repository-code: "https://github.com/cerealrose/paper3-astg-flyby-prediction"
 license:
   - MIT
