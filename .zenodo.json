@@ -47,18 +47,6 @@
       "relation": "isReferencedBy",
       "resource_type": "publication-preprint",
       "scheme": "doi"
-    },
-    {
-      "identifier": "https://github.com/cerealrose/paper1-astg-flyby-foundation",
-      "relation": "isRelatedTo",
-      "resource_type": "software",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/cerealrose/paper2-astg-flyby-anomalies",
-      "relation": "isRelatedTo",
-      "resource_type": "software",
-      "scheme": "url"
     }
   ]
 }
