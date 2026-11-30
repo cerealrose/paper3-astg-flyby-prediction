@@ -3,7 +3,7 @@
   "upload_type": "software",
   "version": "2.0",
   "language": "eng",
-  "license": "MIT",
+  "license": "mit",
   "description": "Data and code for the third paper of the series: the predictions for the Europa Clipper Earth gravity assist of 3 December 2026, made before the encounter, with the tracking covariance, the conventional accelerations and the outcome analysis. The reading rule of Section 6.2 of the paper applies to the version of this code archived before the encounter. Code under the MIT licence; data files and figures under CC BY 4.0 (see LICENSE). Preprint: https://doi.org/10.5281/zenodo.24695460",
   "creators": [
     {
