@@ -1,13 +1,13 @@
 """Shared constants, data loading and formulae for the ASTG Earth-flyby papers
 (Nesvinga, Jones and Nyambuya 2026).
 
-Quantities are SI unless a name says otherwise.  The flyby law is Eq. (12) of the
-first paper,
+Quantities are SI unless a name says otherwise.  The phenomenological flyby law is Eq. (12) of the first paper,
 
-    dVp/Vp = lambda1 * Rg * dcos / (2 * rp * (1 + eps)),   Rg = 2 GM / c0^2,
+    dVp/Vp = L dcos / p_s,   p_s = rp (1 + eps),
 
-and the empirical relation of Anderson et al. (2008) is dVinf/Vinf = kappa_A * dcos,
-with dcos = cos(delta_in) - cos(delta_out).
+with one fitted length L.  In the notation of the ASTG, L = lambda1 GM / c0^2 = lambda1 Rg / 2, so the regressor
+X = Rg dcos / (2 p_s) used below returns lambda1 as the slope; length() converts it to metres.  The empirical relation
+of Anderson et al. (2008) is dVinf/Vinf = kappa_A * dcos, with dcos = cos(delta_in) - cos(delta_out).
 """
 import csv
 import os
@@ -20,6 +20,7 @@ C0 = 299792458.0               # m s^-1
 OMEGA = 7.292115e-5            # rad s^-1, sidereal rotation rate
 RG = 2 * GM / C0**2            # m, 8.870e-3
 KAPPA_A = 2 * OMEGA * R_EARTH / C0   # Anderson constant, 3.099e-6
+GM_C2 = GM / C0**2             # m, length per unit lambda1, 4.435e-3
 
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, 'data', 'earth_flybys.csv')
 ANOMALOUS = ['Galileo I', 'NEAR', 'Cassini', 'Rosetta I']
@@ -58,6 +59,16 @@ def astg_dvp(rec, lam):
     """Perigee anomaly of the ASTG law, Eq. (12), in mm/s."""
     d = derived(rec)
     return lam * d['X'] * d['vp'] * 1e3
+
+
+def length(lam):
+    """Length L (m) of the phenomenological law corresponding to an ASTG coupling lambda1."""
+    return lam * GM_C2
+
+
+def law_dvp(rec, L):
+    """Perigee anomaly of the phenomenological law, Eq. (12), for a length L in metres, in mm/s."""
+    return astg_dvp(rec, L / GM_C2)
 
 
 def anderson_dvinf(rec):

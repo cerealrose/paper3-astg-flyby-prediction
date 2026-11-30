@@ -4,20 +4,20 @@ title: "Code and data for: Application of the ASTG-Model to Earth Flyby Encounte
 type: software
 authors:
   - family-names: Nesvinga
-    given-names: P. A.
+    given-names: "Praise"
     email: praise.nesvinga@nust.ac.zw
     affiliation: "Fundamental Theoretical Physics Group and Department of Applied Physics, National University of Science and Technology, Bulawayo, Zimbabwe"
     orcid: "https://orcid.org/0009-0003-3518-8963"
   - family-names: Jones
-    given-names: B. C.
+    given-names: "Brian"
     email: amabooksbyo@gmail.com
     affiliation: "Department of Applied Mathematics, National University of Science and Technology, Bulawayo, Zimbabwe"
   - family-names: Nyambuya
-    given-names: G. G.
+    given-names: "Golden Gadzirayi"
     email: golden.nyambuya@nust.ac.zw
     affiliation: "Fundamental Theoretical Physics Group and Department of Applied Physics, National University of Science and Technology, Bulawayo, Zimbabwe"
-version: "1.0"
-date-released: "2026-10-11"
+version: "2.0"
+date-released: "2026-11-30"
 repository-code: "https://github.com/cerealrose/paper3-astg-flyby-prediction"
 license:
   - MIT
@@ -28,44 +28,51 @@ keywords:
   - "Earth gravity assist"
   - "JPL Horizons"
   - "covariance analysis"
+  - "pre-registered prediction"
   - "Azimuthally Symmetric Theory of Gravitation"
 preferred-citation:
   type: article
   title: "Application of the ASTG-Model to Earth Flyby Encounters: On a Pre-Flyby Predictive Test of the ASTG"
   authors:
     - family-names: Nesvinga
-      given-names: P. A.
+      given-names: "Praise"
     - family-names: Jones
-      given-names: B. C.
+      given-names: "Brian"
     - family-names: Nyambuya
-      given-names: G. G.
-  journal: "Advances in Space Research"
+      given-names: "Golden Gadzirayi"
+  doi: "10.5281/zenodo.24695460"
+  publisher:
+    name: Zenodo
   year: 2026
-  status: submitted
+  status: preprint
 references:
   - type: article
     title: "Application of the ASTG-Model to Earth Flyby Encounters: Plausible Origins and Velocity Anomalies"
     authors:
       - family-names: Nesvinga
-        given-names: P. A.
+        given-names: "Praise"
       - family-names: Jones
-        given-names: B. C.
+        given-names: "Brian"
       - family-names: Nyambuya
-        given-names: G. G.
-    journal: "Advances in Space Research"
+        given-names: "Golden Gadzirayi"
+    doi: "10.5281/zenodo.24694754"
+    publisher:
+      name: Zenodo
     year: 2026
-    status: submitted
+    status: preprint
     repository-code: "https://github.com/cerealrose/paper1-astg-flyby-foundation"
   - type: article
     title: "A Drag Model for the Low-Perigee Galileo II Encounter and the Manoeuvre-Affected and Null Earth Gravity Assists"
     authors:
       - family-names: Nesvinga
-        given-names: P. A.
+        given-names: "Praise"
       - family-names: Jones
-        given-names: B. C.
+        given-names: "Brian"
       - family-names: Nyambuya
-        given-names: G. G.
-    journal: "Advances in Space Research"
+        given-names: "Golden Gadzirayi"
+    doi: "10.5281/zenodo.24695225"
+    publisher:
+      name: Zenodo
     year: 2026
-    status: submitted
+    status: preprint
     repository-code: "https://github.com/cerealrose/paper2-astg-flyby-anomalies"

@@ -31,7 +31,7 @@ def figure1(p):
     fig, ax = plt.subplots(figsize=(2300 / 400, 2250 / 400), dpi=400)
     L = 80
     ax.add_patch(Rectangle((-L, -L), L, L, color='#dfe8f1', zorder=0))
-    ax.text(-77, -50, 'both declinations\nnegative: the law\napplies under the\nselection rule', fontsize=8.5, color=BLUE, va='bottom')
+    ax.text(-77, -50, 'both declinations\nnegative: the law\napplies under the\nhemispheric rule', fontsize=8.5, color=BLUE, va='bottom')
     xx = np.linspace(-L, L, 2)
     ax.plot(xx, xx, ':', color='0.55', lw=0.9); ax.plot(xx, -xx, ':', color='0.55', lw=0.9)
     ax.text(56, 61, r'$\Delta\cos\delta=0$', fontsize=8.5, color='0.4', rotation=45, ha='center')
@@ -44,7 +44,7 @@ def figure1(p):
             ax.plot(di, do, 'o', mfc='white', mec=BLUE, mew=1.4, ms=7, zorder=3)
         ox, oy, ha = OFFSETS[n]
         ax.annotate(n, (di, do), xytext=(ox, oy), textcoords='offset points', fontsize=8.5, ha=ha)
-    clip = (p['g']['din'], p['g']['dout'])
+    clip = (p['c'].g['din'], p['c'].g['dout'])
     ax.plot(*clip, '*', color='k', ms=15, zorder=4)
     ax.annotate('Europa Clipper\n3 Dec 2026', clip, xytext=(10, 2), textcoords='offset points', fontsize=9, fontweight='bold')
     ax.plot([], [], 'o', color=RED, mec='k', mew=0.5, ms=7, label='anomalous')
@@ -81,8 +81,8 @@ def figure2(p, sh, arcs):
     for nz, al in ((0.2, 0.55), (0.1, 1.0), (0.05, 0.55)):
         b.plot(arcs[:, 0], 3 * arcs[:, 1] * nz / 0.1, '-', color=BLUE, lw=2.0 if nz == 0.1 else 1.1, alpha=al, label=f'noise {nz:g} mm s$^{{-1}}$')
     b.plot(arcs[:, 0], 3 * arcs[:, 2], '--', color=BLUE, lw=1.4, label='noise 0.1 mm s$^{-1}$, SRP estimated')
-    for v, lab, col in ((p['anderson_p'], 'Anderson\nrelation', GREY), (p['law4'], 'ASTG law', RED),
-                        (p['single']['Rosetta I'], 'lowest single-\nencounter\ncoupling', RED)):
+    for v, lab, col in ((p['anderson_p'], 'Anderson\nrelation', GREY), (p['law4'], 'law', RED),
+                        (p['power'], 'power law,\nEq. (17) of\npaper 1', ORANGE)):
         b.axhline(v, xmax=(7.0 - 0.4) / (10.0 - 0.4), color=col, ls=':', lw=1.3)
         b.text(7.2, v, lab, fontsize=8, color=col, va='center')
     b.axvline(3, ymin=0.25, color='0.6', lw=0.8)
@@ -95,29 +95,32 @@ def figure2(p, sh, arcs):
 
 
 def figure3(p, s_base, s_pess, bud):
-    low, mid, high = (p['single'][k] for k in ('Rosetta I', 'NEAR', 'Galileo I'))
     fig, axs = plt.subplots(1, 2, figsize=(3840 / 400, 1600 / 400), dpi=400, gridspec_kw=dict(width_ratios=[1.25, 1]))
     a = axs[0]
-    rows = [('law + selection rule', 0.0, None, None, 'k'),
-            ('law, four encounters', p['law4'], p['s_law4'], None, RED),
-            ('law, five-encounter refit', p['law5'], p['s_law5'], None, RED),
-            ('law, two angular terms', p['two_term'], p['s_two_term'], None, RED),
-            ('law, single-encounter couplings', None, None, (low, high), RED),
-            ('Anderson relation', p['anderson_p'], None, None, GREY)]
+    rows = [('four selection rules', 0.0, None, 'k'),
+            ('law, L = 17.3 m', p['law4'], p['s_law4'], RED),
+            ('law, five encounters', p['law5_ml'], p['law5_ml'] * p['par']['five_ml']['f'], RED),
+            ('law, all eleven encounters', p['law11'], p['s_law11'], RED),
+            ('power law, paper 1', p['power'], p['s_power'], ORANGE),
+            ('Anderson relation', p['anderson_p'], p['s_anderson_common'], GREY)]
     y = np.arange(len(rows))[::-1]
-    for (lab, v, s, rng, col), yy in zip(rows, y):
-        if rng is not None:
-            a.plot(rng, [yy, yy], color=col, lw=6, alpha=0.35, solid_capstyle='butt'); a.plot(mid, yy, 'o', color=col, mec='k', mew=0.5, ms=6)
-        elif s is not None:
-            a.errorbar(v, yy, xerr=s, fmt='o', color=col, mec='k', mew=0.5, ms=7, capsize=3)
-        else:
-            a.plot(v, yy, 'D' if lab.startswith('law +') else 'o', color=col, mec='k', mew=0.5, ms=7)
-    a.axvspan(-3 * s_base, 3 * s_base, color=BLUE, alpha=0.18, lw=0); a.axvspan(-3 * s_pess, 3 * s_pess, color=BLUE, alpha=0.08, lw=0)
-    a.text(0.0, y[0] + 0.62, '3σ, baseline', fontsize=7.5, ha='center', color=BLUE)
-    a.text(-0.040, y[-1] - 0.45, '3σ, pessimistic', fontsize=7.5, ha='left', color=BLUE)
-    a.axvline(0, color='k', lw=0.6)
-    a.set_yticks(y); a.set_yticklabels([r[0] for r in rows], fontsize=9); a.set_ylim(-0.8, len(rows) - 0.3)
-    a.set_xlim(-0.05, 0.33); a.set_xlabel(r'predicted $\Delta V_p$ (mm s$^{-1}$)'); a.set_title('(a) predictions and detection limits', fontsize=11)
+    a.axvspan(-3 * s_pess, 3 * s_pess, color=BLUE, alpha=0.08, lw=0); a.axvspan(-3 * s_base, 3 * s_base, color=BLUE, alpha=0.18, lw=0)
+    for (lab, v, s, col), yy in zip(rows, y):
+        if s is None:
+            a.plot(v, yy, 'D', color=col, mec='k', mew=0.5, ms=8, zorder=4)
+            continue
+        a.errorbar(v, yy, xerr=s, fmt='none', ecolor=col, elinewidth=1.2, capsize=3, zorder=3)
+        if lab.startswith('Anderson'):
+            a.plot([v - p['s_anderson_own'], v + p['s_anderson_own']], [yy, yy], color='0.7', lw=6, solid_capstyle='butt', zorder=3)
+        if lab.startswith('power'):
+            lo, hi = sorted(p['power_ends'].values())
+            a.plot([lo, hi], [yy - 0.2, yy - 0.2], color=ORANGE, lw=6, alpha=0.4, solid_capstyle='butt')
+        a.plot(v, yy, 'o', color=col if not lab.startswith('Anderson') else GREY, mec='k', mew=0.5, ms=8, zorder=4)
+    a.text(-3 * s_pess + 0.002, y[0] + 0.7, '3σ, baseline', fontsize=7.5, ha='left', color=BLUE)
+    a.text(-3 * s_pess - 0.012, y[-1] - 0.42, '3σ, pessimistic', fontsize=7.5, ha='left', color=BLUE)
+    a.axvline(0, color='k', lw=0.8)
+    a.set_yticks(y); a.set_yticklabels([r[0] for r in rows], fontsize=9); a.set_ylim(-0.9, len(rows) - 0.2)
+    a.set_xlim(-0.06, 0.47); a.set_xlabel(r'predicted $\Delta V_p$ (mm s$^{-1}$)'); a.set_title('(a) predictions and detection limits', fontsize=11)
     b = axs[1]
     eff = [('Earth shadow', abs(bud['shadow']), bud['after']['shadow']), ('array thermal recoil', bud['thermal_full'], bud['after']['thermal']),
            ('Earth albedo', abs(bud['albedo']['dvp']), bud['after']['albedo']), ('Earth infrared', abs(bud['infrared']['dvp']), bud['after']['infrared']),
@@ -125,7 +128,7 @@ def figure3(p, s_base, s_pess, bud):
     yv = np.arange(len(eff))[::-1]
     b.barh(yv + 0.17, [e[1] for e in eff], color='#b9cde3', edgecolor='0.3', lw=0.5, height=0.32, label='unmodelled')
     b.barh(yv - 0.17, [e[2] for e in eff], color='#1f4e79', edgecolor='0.2', lw=0.5, height=0.32, label='after modelling')
-    b.axvline(p['law4'], color=RED, ls='--', lw=1.1); b.text(0.058, yv[-1] - 0.25, 'ASTG\nlaw', color=RED, fontsize=8, va='center')
+    b.axvline(p['law4'], color=RED, ls='--', lw=1.1); b.text(p['law4'] * 1.15, yv[-1] - 0.25, 'law', color=RED, fontsize=8, va='center')
     b.axvline(s_base, color=BLUE, ls=':', lw=1.2); b.text(s_base * 0.93, yv[-1] - 0.45, '1σ', color=BLUE, fontsize=8, ha='right')
     b.legend(frameon=False, fontsize=8, loc='upper right', bbox_to_anchor=(1.02, 1.04))
     b.set_xscale('log'); b.set_xlim(5e-5, 0.6); b.set_yticks(yv); b.set_yticklabels([e[0] for e in eff], fontsize=9); b.set_ylim(-0.8, len(eff) - 0.2)

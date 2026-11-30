@@ -37,7 +37,7 @@ if __name__ == '__main__':
     print(f"  perigee {t['utc']} UTC (JD TDB {cl.JD_CA_TDB:.9f})")
     print(f"  hp {g['hp']:.1f} km   rp {g['rp'] / 1e3:.4f} Mm   Vinf {g['vinf']:.3f} km/s   Vp {g['vp']:.3f} km/s")
     print(f"  eps {g['e']:.3f}   inclination {g['incl']:.2f} deg   turn angle {g['turn']:.2f} deg")
-    print(f"  delta_in {g['din']:+.2f}   delta_out {g['dout']:+.2f}   dcos {g['dcos']:+.5f}   dsin {g['dsin']:+.5f}   (difference {g['dout'] - g['din']:.2f} deg)")
+    print(f"  delta_in {g['din']:+.2f}   delta_out {g['dout']:+.2f}   dcos {g['dcos']:+.5f}   S {g['S']:+.4f}   (difference {g['dout'] - g['din']:.2f} deg)")
     print(f"  perigee point {abs(t['lat']):.2f} {'S' if t['lat'] < 0 else 'N'}, {abs(t['lon']):.2f} {'W' if t['lon'] < 0 else 'E'}, geodetic height {t['geodetic_height']:.1f} km")
     print(f"  Earth shadow {t['shadow'][0]:+.1f} to {t['shadow'][1]:+.1f} min after perigee; Sun-Earth-probe angle {t['sep']:.1f} deg")
     f = frames()

@@ -4,7 +4,7 @@ States are read from data/horizons_states.csv: the geocentric state of Europa Cl
 approach, 2026-12-03 20:15:20.7 TDB, in the ICRF and in the Earth's true equator and node of date, and the
 geocentric position of the Sun at the same instant, all from the JPL Horizons trajectory segment
 trj_260808-270123-dco2609230549-cruise019-pred-OD092 (orbit determination with tracking through
-2026-09-22; Horizons record revised 2026-09-30).  horizons_clipper.py fetches them again.
+2026-09-22).  data/README.md gives the provenance of each row.  horizons_clipper.py fetches them again.
 
 Units inside this module are km, km/s and degrees unless a name says otherwise."""
 import csv
@@ -58,12 +58,13 @@ def encounter(frame='date'):
     g['hp'] = g['rp'] - RE
     g['vp'] = np.sqrt(g['vinf']**2 + 2 * GM / g['rp'])
     g['dcos'] = np.cos(g['din'] * D2R) - np.cos(g['dout'] * D2R)
-    g['dsin'] = np.sin(g['dout'] * D2R) - np.sin(g['din'] * D2R)
+    g['S'] = np.sin(g['din'] * D2R) + np.sin(g['dout'] * D2R)
     return g
 
 
 def law(lam, hp_km, din, dout, vinf_kms):
-    """Eq. (2) of the paper in mm/s for a perigee altitude, declinations and V_inf."""
+    """Eq. (2) of the paper in mm/s for a perigee altitude, declinations and V_inf, with the length written through
+    the ASTG coupling, L = lambda1 GM / c0^2 = lambda1 Rg / 2."""
     rp = (RE + hp_km) * 1e3; v = vinf_kms * 1e3
     e = 1 + rp * v**2 / astg.GM; vp = np.sqrt(v**2 + 2 * astg.GM / rp)
     return lam * astg.RG * (np.cos(din * D2R) - np.cos(dout * D2R)) / (2 * rp * (1 + e)) * vp * 1e3

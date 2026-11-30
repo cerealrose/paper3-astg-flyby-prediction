@@ -1,0 +1,64 @@
+{
+  "title": "Code and data for: Application of the ASTG-Model to Earth Flyby Encounters: On a Pre-Flyby Predictive Test of the ASTG",
+  "upload_type": "software",
+  "version": "2.0",
+  "language": "eng",
+  "license": "MIT",
+  "description": "Data and code for the third paper of the series: the predictions for the Europa Clipper Earth gravity assist of 3 December 2026, made before the encounter, with the tracking covariance, the conventional accelerations and the outcome analysis. The reading rule of Section 6.2 of the paper applies to the version of this code archived before the encounter. Code under the MIT licence; data files and figures under CC BY 4.0 (see LICENSE). Preprint: https://doi.org/10.5281/zenodo.24695460",
+  "creators": [
+    {
+      "name": "Nesvinga, Praise",
+      "affiliation": "National University of Science and Technology, Bulawayo, Zimbabwe",
+      "orcid": "0009-0003-3518-8963"
+    },
+    {
+      "name": "Jones, Brian",
+      "affiliation": "National University of Science and Technology, Bulawayo, Zimbabwe"
+    },
+    {
+      "name": "Nyambuya, Golden Gadzirayi",
+      "affiliation": "National University of Science and Technology, Bulawayo, Zimbabwe"
+    }
+  ],
+  "keywords": [
+    "flyby anomaly",
+    "Europa Clipper",
+    "Earth gravity assist",
+    "JPL Horizons",
+    "covariance analysis",
+    "pre-registered prediction",
+    "Azimuthally Symmetric Theory of Gravitation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24695460",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24694754",
+      "relation": "isReferencedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24695225",
+      "relation": "isReferencedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/cerealrose/paper1-astg-flyby-foundation",
+      "relation": "isRelatedTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/cerealrose/paper2-astg-flyby-anomalies",
+      "relation": "isRelatedTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}
